@@ -1,0 +1,7 @@
+bin/
+obj/
+artifacts/
+.idea/
+.vs/
+.template.config/
+QaaS.Runner.Template/
