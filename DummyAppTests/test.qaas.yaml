@@ -1,0 +1,14 @@
+MetaData:
+  Team: DummyTeam
+  System: DummyApp
+  ExtraLabels:
+    Environment: local
+    Owner: quickstart
+
+Storages: []
+
+DataSources: []
+
+Sessions: []
+
+Assertions: []

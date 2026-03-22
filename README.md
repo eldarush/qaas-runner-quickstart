@@ -1,8 +1,16 @@
 # qaas-runner-quickstart
 
-Quick-start sample repository for the QaaS.Runner documentation.
+This branch contains the code-configured QaaS.Runner quick start used by the docs.
 
-Use one of the published branches:
+## Run
 
-- `yaml_configuration` for the YAML-configured quick start
-- `code_configuration` for the code-configured quick start
+```bash
+dotnet restore DummyAppTests.sln --configfile NuGet.config
+dotnet run --project DummyAppTests/DummyAppTests.csproj -- run test.qaas.yaml
+```
+
+## Included
+
+- `DummyAppTests/Program.cs` for the code-first test definition
+- `DummyAppTests/test.qaas.yaml` as the minimal bootstrap file the runner still expects
+- `DummyAppTests/TestData/sample.json` for the filesystem-backed input data
