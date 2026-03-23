@@ -13,5 +13,5 @@ dotnet run --project DummyAppTests/DummyAppTests.csproj -- run test.qaas.yaml
 ## Included
 
 - `DummyAppTests/test.qaas.yaml` for the test definition
-- `DummyAppTests/TestData/sample.json` for the filesystem-backed input data
+- `DummyAppTests/TestData/input.json` for the filesystem-backed input data
 - `DummyAppTests/Variables/` placeholders referenced by the quick-start project layout
