@@ -1,14 +1,1 @@
-MetaData:
-  Team: DummyTeam
-  System: DummyApp
-  ExtraLabels:
-    Environment: local
-    Owner: quickstart
-
-Storages: []
-
-DataSources: []
-
-Sessions: []
-
-Assertions: []
+# Intentionally blank. Program.cs attaches the execution configuration after bootstrap loads this file.

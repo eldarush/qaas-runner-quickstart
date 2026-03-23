@@ -7,6 +7,7 @@ using QaaS.Common.Generators.FromExternalSourceGenerators;
 using QaaS.Framework.Policies;
 using QaaS.Framework.Policies.ConfigurationObjects;
 using QaaS.Framework.Protocols.ConfigurationObjects.RabbitMq;
+using QaaS.Framework.SDK;
 using QaaS.Framework.SDK.DataSourceObjects;
 using QaaS.Framework.Serialization;
 using QaaS.Runner;
@@ -16,6 +17,13 @@ using QaaS.Runner.Sessions.Actions.Publishers.Builders;
 using QaaS.Runner.Sessions.Session.Builders;
 
 Directory.SetCurrentDirectory(AppContext.BaseDirectory);
+
+var effectiveArgs = args.Length == 0
+    ? ["run", "test.qaas.yaml", "--no-env"]
+    : args;
+
+var runner = Bootstrap.New(effectiveArgs);
+var executionBuilder = runner.ExecutionBuilders.Single();
 
 var fromFileSystemTestDataConfiguration = new FromFileSystemConfig
 {
@@ -32,7 +40,7 @@ var fromFileSystemTestData =
 
 var rabbitMqConfiguration = new BaseRabbitMqConfig
 {
-    Host = "rabbitmq",
+    Host = "127.0.0.1",
     Username = "admin",
     Password = "admin",
     VirtualHost = "/",
@@ -82,7 +90,12 @@ var hermeticsConfiguration = new HermeticByInputOutputPercentageConfiguration
     ExpectedPercentage = 100
 };
 
-var hermetics = new AssertionBuilder().Named("Hermetics")
+var hermetics = new AssertionBuilder
+    {
+        AssertionInstance = null!,
+        Reporter = null!
+    }
+    .Named("HermeticByInputOutputPercentage")
     .AddSessionName(session.Name!)
     .HookNamed(nameof(HermeticByInputOutputPercentage))
     .Configure(hermeticsConfiguration);
@@ -102,16 +115,25 @@ var delayConfiguration = new DelayByChunksConfiguration
     MaximumDelayMs = 5000
 };
 
-var delay = new AssertionBuilder().Named("Delay")
+var delay = new AssertionBuilder
+    {
+        AssertionInstance = null!,
+        Reporter = null!
+    }
+    .Named("DelayByChunks")
     .AddSessionName(session.Name!)
     .HookNamed(nameof(DelayByChunks))
     .Configure(delayConfiguration);
 
-var runner = Bootstrap.New(args);
-runner.ExecutionBuilders.Add(new ExecutionBuilder()
+executionBuilder
+    .WithMetadata(new MetaDataConfig
+    {
+        Team = "Smoke",
+        System = "DummyApp"
+    })
     .AddSession(session)
     .AddDataSource(fromFileSystemTestData)
     .AddAssertion(delay)
-    .AddAssertion(hermetics));
+    .AddAssertion(hermetics);
 
 runner.Run();
